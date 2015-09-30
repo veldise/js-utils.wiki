@@ -30,6 +30,14 @@ selectbox의 기능과 사용법에 대해 설명하는 문서입니다.
     $selectbox.on('selectionChange', function (e, value) {
         console.log('select value:', value);
     });
+
+    // get value (overriding jquery method)
+    var value = $('#sb_test').val();
+    var text = $('#sb_test').text();
+
+    // set value (overriding jquery method)
+    $('#sb_test').val(50);
+    $('#sb_test').text('50개씩 보기');
 })();
 ```
 
