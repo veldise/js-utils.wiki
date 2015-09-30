@@ -1,5 +1,6 @@
 ## 개요
-Grid의 기능과 사용법에 대해 설명하는 문서입니다.
+Grid의 기능과 사용법에 대해 설명하는 문서입니다.  
+최종 수정일: 2015-09-30  
 
 * [뒤로 가기(사용자 설명서)](사용자 설명서)
 
@@ -91,6 +92,10 @@ ex)
 checkbox를 첫 번째 열로 추가할 것인지 여부에 대한 메서드입니다.  
 `false`로 설정하면 첫 번째 열에 checkbox를 만들지 않습니다.  
 
+#### sorting([Boolean _sorting]) (default: true)
+테이블 헤더를 클릭하여 해당 열을 기준으로 데이터를 정렬할 것인지 여부에 대한 메서드입니다.  
+`false`로 설정하거나, **`'sort'` 이벤트 리스너를 등록**하면 정렬 기능이 동작하지 않습니다.  
+
 #### cols([Array cols])
 `<thead>`를 구성 정보에 대한 메서드입니다.  
 `<th>` 태그에 들어갈 텍스트 값들로 이루어진 배열을 입력합니다.  
@@ -123,13 +128,35 @@ Paging을 사용할 때, Paging의 여러 설정값들을 한 번에 설정하�
 ### events methods
 #### on(String eventName, Function listener)
 이벤트 listener를 등록하는 메서드입니다.  
-이벤트는 `'move'`, `'changePerPage'` 두 종류가 있으며 각각 Paging과 Selectbox를 사용할 때만 동작합니다.  
+이벤트는 `'move'`, `'changePerPage'` 등이 있으며 하단의 [Events](#events) 항목을 참조하시길 바랍니다.  
 
 
 ### draw methods
 #### make()
 설정값과 데이터를 가지고 실제로 테이블을 구성하는 메서드입니다.
 
+#### eachCell(Number colIndex, Function iterator)
+지정한 index의 열을 대상으로 하는 iterator를 설정하는 메서드입니다.  
+다음과 같이, 해당 열의 template를 변경하거나 새로 구성할 때 사용합니다.  
+
+ex)
+```js
+    // set data & draw
+    gridTest
+        .totalCount(data.length)
+        .rows(data)
+        .eachCell(6, function () {
+            var $td = $(this);
+            var sid = $td.parent().attr('data-id');
+
+            $td.html([
+                '<a href="#" onclick="editRow(this); return false;" class="mu-btn mu-btn-xs mu-btn-icon mu-btn-icon-only"><i class="mu-icon-img edit"></i></a>',
+                '<a href="#" onclick="checkRow(this); return false;" class="mu-btn mu-btn-xs mu-btn-icon mu-btn-icon-only" style="display: none"><i class="mu-icon-img check"></i></a>',
+                '<a href="#" onclick="cancelRow(this); return false;" class="mu-btn mu-btn-xs mu-btn-icon mu-btn-icon-only" style="display: none"><i class="mu-icon-img cancel"></i></a>'
+            ].join(''));
+        })
+        .make();
+```
 
 ### checkbox methods
 아래 메서드들은 checkbox를 구성하였을 때에만 정상 동작합니다.
@@ -145,4 +172,22 @@ checked 상태의 rows 데이터를 배열로 반환합니다.
 
 #### getUncheckedRows()
 checked 상태가 아닌 rows 데이터를 배열로 반환합니다.
+
+
+### Events
+#### `'move'` (arguments: `Number pageNum`)
+Paging을 사용할 때만 발생하는 이벤트입니다.
+Paging을 이용하여 페이지를 변경하였을 때 발생합니다.
+
+
+#### `'changePerPage'` (arguments: `String rowPerPage`)
+rowPerPage 값을 변경하는 selectbox를 사용할 때만 발생하는 이벤트입니다.
+selectbox의 선택 값을 변경하였을 때 발생합니다.
+
+
+#### `'sort'` (arguments: `Number index, String col, String map, String predicate`)
+`sorting(true)`로 설정되어있을 때만 발생하는 이벤트입니다.
+테이블 헤더를 클릭하였을 때 발생하며, 어떤 열을 클릭하였는지를 알려줍니다.
+
+
 
