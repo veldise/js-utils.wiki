@@ -18,7 +18,7 @@ selectbox의 기능과 사용법에 대해 설명하는 문서입니다.
     var $selectbox = createSelectbox('#sb_test');
 
     // set list items
-    setSelectboxOptions('#sb_test', [
+    setSelectboxItems('#sb_test', [
         { value: 10, text: '10개씩 보기' },
         { value: 20, text: '20개씩 보기' },
         { value: 50, text: '50개씩 보기' },
@@ -39,14 +39,14 @@ JQuery selector에 해당하는 문자열을 인자로 입력받아,
 element를 Selectbox로 동작하도록 기능을 부여합니다.  
 
 
-### setSelectboxOptions(String selector, Array<Object> values)
+### setSelectboxItems(String selector, Array<Object> values)
 JQuery selector에 해당하는 문자열을 인자로 입력받아,  
 리스트에 해당하는 element를 찾아 지정한 배열로 태그를 구성합니다.  
 
 `values`는 다음과 같이 두 가지 방식으로 입력이 가능합니다.  
 ```js
     // case 1
-    setSelectboxOptions('#sb_test', [
+    setSelectboxItems('#sb_test', [
         { value: 10, text: '10개씩 보기' },
         { value: 20, text: '20개씩 보기' },
         { value: 50, text: '50개씩 보기' },
@@ -54,7 +54,7 @@ JQuery selector에 해당하는 문자열을 인자로 입력받아,
     ]);
 
     // case 2
-    setSelectboxOptions('#sb_test', [
+    setSelectboxItems('#sb_test', [
         10,
         20,
         50,
