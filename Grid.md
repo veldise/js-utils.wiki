@@ -176,18 +176,18 @@ checked 상태가 아닌 rows 데이터를 배열로 반환합니다.
 
 ### Events
 #### `'move'` (arguments: `Number pageNum`)
-Paging을 사용할 때만 발생하는 이벤트입니다.
-Paging을 이용하여 페이지를 변경하였을 때 발생합니다.
+Paging을 사용할 때만 발생하는 이벤트입니다.  
+Paging을 이용하여 페이지를 변경하였을 때 발생합니다.  
 
 
 #### `'changePerPage'` (arguments: `String rowPerPage`)
-rowPerPage 값을 변경하는 selectbox를 사용할 때만 발생하는 이벤트입니다.
-selectbox의 선택 값을 변경하였을 때 발생합니다.
+rowPerPage 값을 변경하는 selectbox를 사용할 때만 발생하는 이벤트입니다.  
+selectbox의 선택 값을 변경하였을 때 발생합니다.  
 
 
 #### `'sort'` (arguments: `Number index, String col, String map, String predicate`)
-`sorting(true)`로 설정되어있을 때만 발생하는 이벤트입니다.
-테이블 헤더를 클릭하였을 때 발생하며, 어떤 열을 클릭하였는지를 알려줍니다.
+`sorting(true)`로 설정되어있을 때만 발생하는 이벤트입니다.  
+테이블 헤더를 클릭하였을 때 발생하며, 어떤 열을 클릭하였는지를 알려줍니다.  
 
 
 
