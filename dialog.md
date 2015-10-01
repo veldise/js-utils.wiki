@@ -24,6 +24,7 @@ dialog의 기능과 사용법에 대해 설명하는 문서입니다.
         fnCloseDlg();
     });
 
+    // popup dialog (ok, cancel btn click event)
     openDialog('#dlg_create_user', function clickOKBtn(fnCloseDlg) {
         // something...
 
