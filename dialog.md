@@ -34,6 +34,12 @@ dialog의 기능과 사용법에 대해 설명하는 문서입니다.
 
         fnCloseDlg();
     });
+
+    // popup dialog & change offset
+    openDialog('#dlg_create_user')
+        .offset({ left: 50, right: 30 });
+        // .offset({ x: 50, y: 30 });
+        // .offset(50, 30);
 })();
 ```
 
@@ -54,5 +60,16 @@ JQuery selector에 해당하는 문자열을 인자로 입력받아 element를 �
 만약 두 번째 인자나 세 번째 인자를 입력하지 않은 상태에서  
 "확인" 혹은 "취소" 버튼을 누르면 다이얼로그가 바로 닫힙니다.  
 
+## chain functions
+`openDialog` 함수는 객체를 반환하여 추가 동작을 할 수 있게 도와줍니다.
 
-
+### offset([Object offset])
+지정한 객체의 `left`(or `x`)와 `top`(or `y`) 값에 따라 element의 위치를 변경합니다.  
+JQuery의 `offset` 메서드와 동일한 동작을 수행하며, 인자를 지정하지 않으면 offset 객체를 반환합니다.  
+  
+또한, 객체 대신 아래와 같이 숫자 2개를 인자로 지정하여 호출할 수도 있습니다.  
+```js
+var left = 30;
+var top = 30;
+openDialog('#dlg_create_user').offset(left, top);
+```
