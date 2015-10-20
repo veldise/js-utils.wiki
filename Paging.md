@@ -29,6 +29,11 @@ Paging의 기능과 사용법에 대해 설명하는 문서입니다.
     });
 })();
 ```
+```html
+<div>
+    <div class="mu-pagination" id="paging_test"></div>
+</div>
+```
 
 ## constructor
 * `Paging(String paging selector)`

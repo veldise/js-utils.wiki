@@ -40,6 +40,17 @@ selectbox의 기능과 사용법에 대해 설명하는 문서입니다.
     $('#sb_test').text('50개씩 보기');
 })();
 ```
+```html
+<div class="mu-selectbox" id="sb_test">
+    <button class="mu-value">10개씩 보기</button>
+    <ul class="mu-list">
+        <li value="10">10개씩 보기</li>
+        <li value="20">20개씩 보기</li>
+        <li value="50">50개씩 보기</li>
+        <li value="100">100개씩 보기</li>
+    </ul>
+</div>
+```
 
 
 ## functions

@@ -42,6 +42,24 @@ dialog의 기능과 사용법에 대해 설명하는 문서입니다.
         // .offset(50, 30);
 })();
 ```
+```html
+<!-- NOTE: background는 반드시 dialog 이전(prev) 위치에 있어야 한다. -->
+<div class="mu-dialog-background hidden"></div>
+<div class="mu-dialog hidden" id="dlg_create_user">
+    <div class="mu-dialog-head">
+        <span class="title">Create new user</span>
+        <button type="button" class="mu-btn mu-btn-icon mu-btn-bg-non btn-close"><i class="mu-icon cancel"></i></button>
+    </div>
+    <div class="mu-dialog-body">
+        <p>All form fields are required.</p>
+        <button type="button" id="popup_02">popup 2</button>
+    </div>
+    <div class="mu-dialog-foot">
+        <button type="button" class="mu-btn mu-pop-btn mu-btn-icon btn-yes"><i class="mu-icon add"></i>create an account</button>
+        <button type="button" class="mu-btn mu-btn-icon btn-close"><i class="mu-icon cancel"></i>cancel</button>
+    </div>
+</div>
+```
 
 
 ## functions

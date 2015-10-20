@@ -46,6 +46,25 @@ Paging, Selectbox를 필요로 합니다.
     });
 })();
 ```
+```html
+<div>
+    <div class="fr">
+        <div class="mu-selectbox" id="sb_test">
+            <button class="mu-value">10개씩 보기</button>
+            <ul class="mu-list">
+                <li value="10">10개씩 보기</li>
+                <li value="20">20개씩 보기</li>
+                <li value="50">50개씩 보기</li>
+                <li value="100">100개씩 보기</li>
+            </ul>
+        </div>
+    </div>
+    <div>
+        <table class="mu-grid mu-grid-sort" id="grid_test"></table>
+        <div class="mu-pagination" id="paging_test"></div>
+    </div>
+</div>
+```
 
 ## constructor
 * `Grid(String grid selector[, String paging selector][, String selectbox selector])`
